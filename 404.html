@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yaarana is now Tizzy</title><meta name="robots" content="noindex">
+<script>
+(function(){
+  var T='https://gotizzy.com';
+  var path=location.pathname.replace(/^\/+/,'');if(!/^(privacy|terms)\.html$/.test(path))path='';
+  var h=location.hash.replace(/^#/,'');if(!/^[A-Za-z0-9]{3,12}$/.test(h))h='';
+  var d={},n=0;
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(yaarana-|tp-)[\w-]{1,30}$/.test(k)){var v=localStorage.getItem(k);if(v&&v.length<20000){d[k]=v;n++}}}}catch(e){}
+  var url=T+'/'+path;
+  if(n&&!path)url+='#mig='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(d)))))+'|'+h;
+  else if(h)url+='#'+h;
+  var go=function(){location.replace(url)};
+  try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}).then(go,go);setTimeout(go,800);return}}catch(e){}
+  go();
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://gotizzy.com/"></noscript>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#f3fbf8;color:#10221e}a{color:#13a886;font-weight:700}</style>
+</head><body><p>Yaarana is now <a href="https://gotizzy.com/">Tizzy</a> ✨ Taking you there…</p></body></html>
